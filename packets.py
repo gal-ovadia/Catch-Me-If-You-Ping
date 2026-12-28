@@ -7,6 +7,28 @@ B = 1 byte, H = 2 bytes, 32s = exactly 32 bytes (padded with 0x00).
 import struct
 import time
 
+# ---------- struct format letters ----------
+# The assignment sets the field sizes. We chose the letter for each size.
+#
+# !    Network byte order (big-endian): the most significant byte goes first.
+#      Why: the assignment requires it, so every computer reads the same number.
+#
+# I    Unsigned integer, 4 bytes.
+#      Why: the cookie 0xabcddcba has 8 hex digits, which is 4 bytes.
+#
+# B    Unsigned integer, 1 byte (0 to 255).
+#      Why: the message type and the result are small numbers.
+#
+# H    Unsigned integer, 2 bytes (0 to 65535).
+#      Why: a port can be up to 65535, and a petition length (up to 1024)
+#      does not fit in 1 byte.
+#
+# 32s  Exactly 32 bytes of text. A short name is padded with 0x00.
+#      Why: with a fixed size, the other side knows where the name ends.
+#
+# Example: "!IBH32s" = 4 + 1 + 2 + 32 = 39 bytes, the whole offer.
+# -------------------------------------------
+
 MAGIC_COOKIE = 0xabcddcba
 TYPE_OFFER = 0x2
 TYPE_PETITION = 0x3

@@ -1,0 +1,11 @@
+# Python creates these when the program runs
+__pycache__/
+*.pyc
+
+# Editor and system leftovers
+.Rhistory
+.vscode/
+.idea/
+
+# Local reading copies of the .md explanations
+*-explained.html

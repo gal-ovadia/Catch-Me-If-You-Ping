@@ -14,7 +14,7 @@ import depot_ui as ui
 import overseer_client as overseer
 import packets
 
-DEPOT_NAME = "The Last Crumb"   # TODO: put your team's name here
+DEPOT_NAME = "Catch Me If You Ping"   # our team name
 RIVAL_WAIT = 30                 # seconds; the assignment says at least 30
 ACCEPT_RETRY_DELAY = 1          # seconds
 ANONYMOUS = "Anonymous"         # for a Terminal that sent an empty name
