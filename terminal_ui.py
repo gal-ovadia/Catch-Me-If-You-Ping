@@ -6,6 +6,7 @@ import time
 
 import packets
 
+# design
 RED, GREEN, YELLOW, CYAN = "\033[91m", "\033[92m", "\033[93m", "\033[96m"
 BOLD, GRAY, RESET = "\033[1m", "\033[90m", "\033[0m"
 LINE = "=" * 60
@@ -110,3 +111,4 @@ def show_statistics(stats):
              f"Average wait: {stats['wait_seconds'] / judged:.1f}s", GRAY)
     show(f"Overseer unavailable: {stats['unavailable']}   "
          f"Failed connections: {stats['failures']}", GRAY)
+23
